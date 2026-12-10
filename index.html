@@ -267,12 +267,13 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ── параллакс-полотно: картина спускается от неба к полям за всю прокрутку
 const bg=$('#bg'),IW=1920,IH=2371;let bw=0,bh=0,bx=0,tgt=0,cur=0;
-function sizeBg(){const vw=innerWidth,vh=innerHeight;const s=Math.max(vw/IW,(vh*1.55)/IH);bw=IW*s;bh=IH*s;bx=Math.min(0,Math.max(vw-bw,vw*.42-bw*.62));bg.style.width=bw+'px';bg.style.height=bh+'px';onScroll();cur=tgt;paint()}
-function onScroll(){const max=document.documentElement.scrollHeight-innerHeight;const p=max>0?scrollY/max:0;tgt=-p*(bh-innerHeight);prog=p}
+let VW=0,VH=0;function stableVH(){if(innerWidth!==VW||!VH){VW=innerWidth;VH=Math.max(innerHeight,document.documentElement.clientHeight)}return VH}
+function sizeBg(){const vw=innerWidth,vh=stableVH();const s=Math.max(vw/IW,(vh*1.55)/IH);bw=IW*s;bh=IH*s;bx=Math.min(0,Math.max(vw-bw,vw*.42-bw*.62));bg.style.width=bw+'px';bg.style.height=bh+'px';onScroll();cur=tgt;paint()}
+function onScroll(){const max=document.documentElement.scrollHeight-innerHeight;const p=max>0?scrollY/max:0;tgt=-p*(bh-(VH||innerHeight));prog=p}
 let prog=0;
 function paint(){bg.style.transform=`translate3d(${bx}px,${cur}px,0)`}
 function loop(){cur+=(tgt-cur)*(reduce?1:.12);paint();drawFx();requestAnimationFrame(loop)}
-addEventListener('resize',sizeBg);addEventListener('scroll',onScroll,{passive:true});
+let lastW=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lastW){lastW=innerWidth;VH=0;sizeBg()}else onScroll()});addEventListener('scroll',onScroll,{passive:true});
 bg.complete?sizeBg():bg.addEventListener('load',sizeBg);sizeBg();
 
 // ── звёзды наверху и светлячки над полями
@@ -280,7 +281,7 @@ const cv=$('#fx'),cx=cv.getContext('2d');let stars=[],flies=[];
 function sizeFx(){const d=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*d;cv.height=innerHeight*d;cx.setTransform(d,0,0,d,0,0);
   stars=Array.from({length:Math.round(innerWidth/9)},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight*.7,r:Math.random()*1.3+.3,ph:Math.random()*6.3,sp:.6+Math.random()*1.6}));
   flies=Array.from({length:Math.round(innerWidth/45)},()=>({x:Math.random()*innerWidth,y:innerHeight*(.35+Math.random()*.65),ph:Math.random()*6.3,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.2}))}
-addEventListener('resize',sizeFx);sizeFx();
+let fxW=innerWidth;addEventListener('resize',()=>{if(innerWidth!==fxW){fxW=innerWidth;sizeFx()}});sizeFx();
 function drawFx(){const t=performance.now()/1000;cx.clearRect(0,0,innerWidth,innerHeight);
   const sa=Math.max(0,1-prog*2.4),fa=Math.max(0,(prog-.45)*2.2);
   if(sa>0)for(const s of stars){const a=sa*(.35+.65*(.5+.5*Math.sin(t*s.sp+s.ph)));cx.fillStyle=`rgba(255,248,232,${a.toFixed(3)})`;cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.283);cx.fill()}
