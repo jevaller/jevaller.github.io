@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flying Cow Production</title>
+<meta name="description" content="Flying Cow Production — независимая киностудия: авторские фильмы онлайн по подписке и лавка эффектов для монтажа. Смотрите фильмы на любом устройстве.">
+<meta name="keywords" content="Flying Cow Production, фильмы онлайн, авторское кино, онлайн-кинотеатр, подписка на фильмы, эффекты для монтажа, пресеты, киностудия">
+<link rel="canonical" href="https://jevaller.github.io/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Flying Cow Production">
+<meta property="og:title" content="Flying Cow Production — фильмы, в которых забываешься">
+<meta property="og:description" content="Flying Cow Production — независимая киностудия: авторские фильмы онлайн по подписке и лавка эффектов для монтажа. Смотрите фильмы на любом устройстве.">
+<meta property="og:url" content="https://jevaller.github.io/">
+<meta property="og:image" content="https://jevaller.github.io/og.jpg">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1620">
+<link rel="icon" href="favicon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Flying Cow Production","url":"https://jevaller.github.io/","logo":"https://jevaller.github.io/favicon.png","description":"Flying Cow Production — независимая киностудия: авторские фильмы онлайн по подписке и лавка эффектов для монтажа. Смотрите фильмы на любом устройстве."}</script>
+<link rel="preload" as="image" href="world.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500..800;1,500..800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ночной кинотеатр под открытым небом, тихий и сказочный, с уверенностью онлайн-кинотеатра
+   IDEA: длинная афиша-полотно: небо → драйв-ин → поля; страница — спуск камеры с неба на землю
+   PICTURE: склеенная картина world.jpg во всю ширину, едет медленнее текста (параллакс), поверх мерцают звёзды и светлячки
+   COLOUR+TYPE: ночь #060d14, лунный #f3ead7, оранжевый сигнал #e8541e; сказочный киноафишный Playfair Display + округлый Nunito (оба с кириллицей)
+   LAYOUT: плавающее меню-таблетка, номера разделов слева, герой с каруселью справа, постеры, карточки-тарифы, о студии */
+:root{color-scheme:dark;--bg:#060d14;--panel:rgba(6,13,20,.58);--ink:#f3ead7;--mute:#a9b7bd;--acc:#e8541e;--line:rgba(243,234,215,.16)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;letter-spacing:-.01em;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4.4vw,48px)}a{color:inherit}
+.band{position:relative;padding:clamp(56px,8vw,120px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.btn{font:700 15px Nunito,sans-serif;min-height:46px;padding:0 24px;border-radius:12px;border:1px solid var(--line);background:rgba(6,13,20,.55);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:10px;text-decoration:none;backdrop-filter:blur(8px);transition:background .25s,transform .25s}
+.btn:hover{transform:translateY(-1px)}.btn.main{background:var(--acc);border-color:var(--acc);color:#fff}.btn.main:hover{background:#ff6a33}
+.btn.ghost{border-color:var(--acc)}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+html{scroll-behavior:smooth;scroll-padding-top:90px}.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+#bgw{position:fixed;inset:0;z-index:-2;overflow:hidden;background:#060d14}
+#bg{position:absolute;top:0;left:0;will-change:transform;user-select:none;pointer-events:none}
+#fx{position:fixed;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+nav{position:fixed;top:14px;left:max(3vw,10px);right:max(3vw,10px);z-index:30;display:flex;align-items:center;gap:4px;padding:8px 10px 8px 22px;border:1px solid var(--line);border-radius:999px;background:rgba(4,9,14,.62);backdrop-filter:blur(14px);flex-wrap:wrap}
+nav .logo{font:600 22px "Playfair Display",Georgia,serif;text-shadow:0 0 30px rgba(255,214,150,.18);text-decoration:none;margin-right:auto;letter-spacing:.005em}
+nav .logo b{color:var(--ink);font-weight:inherit}
+nav a.l{padding:10px 14px;text-decoration:none;color:var(--mute);font-weight:600;border-radius:999px}nav a.l:hover{color:var(--ink);background:rgba(243,234,215,.08)}
+#snd{width:44px;padding:0;justify-content:center;border-radius:999px}
+@media(max-width:640px){nav a.l{display:none}}
+.rail{position:fixed;left:max(2.4vw,12px);top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;align-items:center;gap:0}
+.rail a{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 12px Nunito;color:transparent;text-decoration:none;position:relative}
+.rail a::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mute);position:absolute;transition:all .3s}
+.rail a.on{color:#0b0b0b}.rail a.on::before{width:26px;height:26px;background:var(--ink)}
+.rail a span{position:relative}.rail i{width:1px;height:46px;background:var(--line)}
+@media(max-width:900px){.rail{display:none}}
+@media(min-width:901px){.band,.hero{padding-left:max(7vw,96px)!important}}
+</style>
+<div id="bgw" aria-hidden="true"><img id="bg" src="world.jpg" alt=""></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<nav>
+  <a class="logo" href="#top">Flying <b>Cow</b> Production</a>
+  <a class="l" href="#films">Фильмы</a>
+  <a class="l" href="#plans">Подписка</a>
+  <a class="l" href="#shop">Лавка</a>
+  <a class="l" href="#about">О студии</a>
+  <button class="btn" id="snd" aria-label="Звук ночи" title="Звук ночи">♪</button>
+</nav>
+<div class="rail" aria-label="Разделы">
+  <a href="#top" data-s="top"><span>1</span></a><i></i>
+  <a href="#films" data-s="films"><span>2</span></a><i></i>
+  <a href="#plans" data-s="plans"><span>3</span></a><i></i>
+  <a href="#shop" data-s="shop"><span>4</span></a><i></i>
+  <a href="#about" data-s="about"><span>5</span></a>
+</div>
+
+<style>
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center;padding:120px max(5vw,16px) 70px max(7vw,16px);background:linear-gradient(90deg,rgba(4,9,14,.78),rgba(4,9,14,.25) 55%,transparent)}
+.hero h1{font-size:clamp(40px,5.4vw,80px);font-weight:600;max-width:11ch;text-shadow:0 4px 40px #000a,0 0 60px rgba(255,214,150,.18)}
+.hero h1 em{font-style:italic;color:#ffd9a3}
+.hero p{font-size:clamp(17px,1.5vw,19px);color:#e3dacb;max-width:44ch;margin:22px 0 30px}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.feat{align-self:end;display:flex;flex-direction:column;gap:14px}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}.strip::-webkit-scrollbar{display:none}
+.fcard{flex:0 0 min(78%,340px);scroll-snap-align:start;aspect-ratio:16/10;border-radius:16px;overflow:hidden;position:relative;border:1px solid var(--line);background:#0e2230 center/cover;cursor:pointer;padding:0;color:var(--ink);text-align:left}
+.fcard::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,#000c)}
+.fcard div{position:absolute;left:18px;bottom:16px;right:18px;z-index:1}.fcard b{font:600 21px "Playfair Display",Georgia,serif;display:block}.fcard small{color:var(--mute)}
+.arrows{display:flex;gap:10px}.arrows .btn{width:52px;padding:0;justify-content:center}
+@media(max-width:820px){.hero{grid-template-columns:1fr;background:linear-gradient(rgba(4,9,14,.6),rgba(4,9,14,.35) 45%,rgba(4,9,14,.75) 80%)}.feat{align-self:auto}}
+</style>
+<header class="hero" id="top" data-sec>
+  <div>
+    <h1>Мир, в котором <em>забываешься</em></h1>
+    <p>Фильмы, истории и эффекты Flying Cow Production. Смотри фильм отдельно или по подписке. Выключи свет, включи звук ночи и смотри.</p>
+    <div class="row"><a class="btn main" href="#films">▶ Смотреть фильмы</a><a class="btn" href="#shop">Лавка эффектов</a></div>
+  </div>
+  <div class="feat">
+    <div class="strip" id="featStrip"></div>
+    <div class="arrows"><button class="btn" id="fPrev" aria-label="Назад">←</button><button class="btn" id="fNext" aria-label="Вперёд">→</button></div>
+  </div>
+</header>
+
+<style>
+.glass{background:var(--panel);backdrop-filter:blur(10px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:34px}
+.head p{color:var(--mute);margin:10px 0 0;max-width:56ch}
+.posters{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;scrollbar-width:thin}
+.pc{flex:0 0 clamp(210px,24vw,280px);scroll-snap-align:start;display:flex;flex-direction:column;gap:10px}
+.pc .poster{aspect-ratio:2/3;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#0f2f3f center/cover;position:relative;cursor:pointer;padding:0;width:100%;display:grid;place-items:center;color:#fff;transition:transform .35s,box-shadow .35s}
+.pc .poster:hover{transform:translateY(-6px);box-shadow:0 20px 50px #000a,0 0 0 1px var(--acc)}
+.poster video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.play{position:relative;width:62px;height:62px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-size:20px;box-shadow:0 8px 30px #e8541e66}
+.pc h3{font:600 20px "Playfair Display",Georgia,serif}.pc .m{color:var(--mute);font-size:14px}
+.own{display:flex;gap:8px}.own .btn{min-height:36px;padding:0 14px;font-size:13px;border-radius:10px}
+.empty{border:1px dashed var(--line);border-radius:18px;padding:44px 24px;text-align:center;color:var(--mute);background:rgba(6,13,20,.4)}
+.tag{position:absolute;top:10px;left:10px;z-index:1;font:800 12px Nunito;padding:6px 10px;border-radius:999px;background:rgba(4,9,14,.78);border:1px solid var(--line);white-space:nowrap}.tag.free{background:var(--acc);border-color:var(--acc)}
+.parrows{display:flex;gap:10px}.parrows .btn{width:52px;padding:0;justify-content:center}
+</style>
+<section class="band glass" id="films" data-sec><div class="wrap">
+  <div class="head">
+    <div><h2>Сейчас в зале</h2><p>Фильмы, которые можно посмотреть сейчас. Нажми на постер — откроется карточка фильма с ценой и подпиской.</p></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn main hide" id="addFilm">+ Загрузить фильм</button><div class="parrows"><button class="btn" id="pPrev" aria-label="Назад">←</button><button class="btn" id="pNext" aria-label="Вперёд">→</button></div></div>
+  </div>
+  <div class="posters" id="filmGrid"></div>
+  <div class="empty" id="filmEmpty">Загружаю зал…</div>
+</div></section>
+
+<div style="height:clamp(120px,22vh,260px)" aria-hidden="true"></div>
+
+<style>
+.pr ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;color:#cfc6b7}.pr li{padding-left:22px;position:relative}.pr li::before{content:"✓";position:absolute;left:0;color:var(--acc);font-weight:800}
+.pr .per{font:600 16px Nunito;color:var(--mute)}.pr .save{color:var(--acc);font-weight:700;font-size:14px}
+</style>
+<section class="band glass" id="plans" data-sec><div class="wrap">
+  <div class="head">
+    <div><h2>Выбери свой план</h2><p>Никаких скрытых платежей. Смотри отдельный фильм или оформи подписку на всю библиотеку.</p></div>
+    <button class="btn main hide" id="editPlans">Изменить цены и ссылки</button>
+  </div>
+  <div class="prods" id="planGrid"></div>
+</div></section>
+
+<div style="height:clamp(120px,22vh,260px)" aria-hidden="true"></div>
+
+<style>
+.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:22px}
+.pr{background:rgba(8,16,24,.82);border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:14px;backdrop-filter:blur(8px)}
+.pr.hot{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 30px 60px #0008}
+.pr .img{aspect-ratio:16/10;border-radius:12px;background:linear-gradient(135deg,#e8541e,#0f2f3f) center/cover;margin:-6px -6px 4px}
+.pr .k{font:800 12px Nunito;letter-spacing:.12em;color:var(--mute)}.pr.hot .k{color:var(--acc)}
+.pr .price{font:600 clamp(32px,3.4vw,44px) "Playfair Display",Georgia,serif;white-space:nowrap}
+.pr p{color:#cfc6b7;margin:0}.pr .btn{justify-content:center}
+</style>
+<section class="band glass" id="shop" data-sec><div class="wrap">
+  <div class="head">
+    <div><h2>Лавка эффектов</h2><p>Пресеты, переходы, LUT‑ы и звуки, которыми сделаны мои фильмы.</p></div>
+    <button class="btn main hide" id="addProd">+ Добавить продукт</button>
+  </div>
+  <div class="prods" id="prodGrid"></div>
+  <div class="empty" id="prodEmpty">Загружаю лавку…</div>
+</div></section>
+
+<div style="height:clamp(140px,26vh,300px)" aria-hidden="true"></div>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.about p{color:#e3dacb;font-size:17px;max-width:60ch}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stats div{border:1px solid var(--line);border-radius:16px;padding:18px;background:rgba(6,13,20,.5)}.stats b{font:600 clamp(30px,3.4vw,44px) "Playfair Display",Georgia,serif;display:block}
+.stats span{color:var(--mute);font-size:14px}
+@media(max-width:700px){.about{grid-template-columns:1fr}}
+footer{padding:44px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:14px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;background:rgba(3,7,10,.85)}
+</style>
+<section class="band glass" id="about" data-sec><div class="wrap about">
+  <div><h2>О студии</h2>
+    <p>Flying Cow Production — маленькая студия, где снимают, монтируют и придумывают миры. Здесь собраны фильмы, лекции и клипы, а в лавке — инструменты, которыми они сделаны.</p>
+    <p>Хотите заказать фильм или монтаж? Напишите — расскажите идею.</p>
+  </div>
+  <div class="stats"><div><b id="sFilms">0</b><span>фильмов в зале</span></div><div><b id="sProds">0</b><span>продуктов в лавке</span></div><div><b>∞</b><span>ночей под луной</span></div></div>
+</div></section>
+<div style="height:clamp(120px,22vh,260px)" aria-hidden="true"></div>
+<footer><span>© Flying Cow Production</span><span>Сделано под луной</span></footer>
+
+<style>
+.dim{position:fixed;inset:0;z-index:50;background:#000f;display:grid;place-items:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .6s}
+.dim.on{opacity:1;pointer-events:auto}
+.dim video{width:min(1200px,100%);max-height:78vh;border-radius:12px;background:#000;box-shadow:0 0 140px #e8541e33}
+.dim .cap{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+.dim .inner{width:min(1200px,100%)}
+dialog{background:#0b1720;color:var(--ink);border:1px solid var(--line);border-radius:20px;width:min(560px,94vw);padding:24px}
+dialog::backdrop{background:#000b}dialog h3{font-size:22px;margin-bottom:16px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
+input,textarea{width:100%;font:16px Nunito,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+textarea{min-height:80px;resize:vertical}
+.hint{color:var(--mute);font-size:13px;margin:4px 0 0}
+.acts{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
+#msg,#pmsg{color:var(--acc);font-size:14px;min-height:1.4em;margin-top:10px}
+.fm{position:fixed;inset:0;z-index:45;background:rgba(2,5,8,.86);backdrop-filter:blur(8px);display:grid;place-items:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .4s;overflow:auto}
+.fm.on{opacity:1;pointer-events:auto}
+.fmc{width:min(920px,100%);display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:28px;background:#0b1720;border:1px solid var(--line);border-radius:22px;padding:24px;position:relative}
+.fmc .pst{aspect-ratio:2/3;border-radius:14px;background:#0f2f3f center/cover;border:1px solid var(--line)}
+.fmc h3{font-size:clamp(28px,3.4vw,42px);padding-right:48px}
+.fmc .meta{color:var(--mute);margin:10px 0 14px}.fmc p{color:#e3dacb;margin:0}
+.fmc .acts2{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.fmc .x{position:absolute;top:14px;right:14px;width:44px;padding:0;justify-content:center}
+.fmc .note{color:var(--mute);font-size:13px;margin-top:14px}
+@media(max-width:640px){.fmc{grid-template-columns:1fr}.fmc .pst{max-width:200px}}
+</style>
+<div class="fm" id="fm" role="dialog" aria-label="Карточка фильма"><div class="fmc">
+  <div class="pst" id="fmPst"></div>
+  <div><button class="btn x" id="fmX" aria-label="Закрыть">✕</button>
+    <h3 id="fmT"></h3><div class="meta" id="fmM"></div><p id="fmD"></p>
+    <div class="acts2" id="fmA"></div><div class="note" id="fmN"></div></div>
+</div></div>
+
+<dialog id="pdlg"><form id="pfrm">
+  <h3>Цены и ссылки на оплату</h3>
+  <label for="pFilm">Один фильм — цена</label><input id="pFilm" placeholder="49 ₴">
+  <label for="pFilmL">Один фильм — ссылка на оплату</label><input id="pFilmL" type="url" placeholder="https://…">
+  <label for="pMonth">Подписка на месяц — цена</label><input id="pMonth" placeholder="199 ₴">
+  <label for="pMonthL">Подписка на месяц — ссылка</label><input id="pMonthL" type="url" placeholder="https://…">
+  <label for="pYear">Подписка на год — цена</label><input id="pYear" placeholder="999 ₴">
+  <label for="pYearL">Подписка на год — ссылка</label><input id="pYearL" type="url" placeholder="https://…">
+  <p class="hint">Ссылки — на Monobank-банку, Gumroad, Stripe или другую оплату.</p>
+  <div id="pmsg"></div>
+  <div class="acts"><button type="button" class="btn" id="pCancel">Отмена</button><button class="btn main">Сохранить</button></div>
+</form></dialog>
+<div class="dim" id="dim" role="dialog" aria-label="Просмотр фильма">
+  <div class="inner"><video id="player" controls playsinline></video>
+  <div class="cap"><h3 id="pTitle"></h3><button class="btn" id="pClose">Включить свет ✕</button></div></div>
+</div>
+
+<dialog id="dlg"><form id="frm">
+  <h3 id="dTitle">Новый фильм</h3>
+  <label for="fTitle">Название</label><input id="fTitle" required maxlength="120">
+  <label for="fDesc">Описание</label><textarea id="fDesc" maxlength="600"></textarea>
+  <div id="filmFields">
+    <label for="fYear">Год</label><input id="fYear" inputmode="numeric" maxlength="4">
+    <label for="fVideo">Видеофайл (MP4 или WebM)</label><input id="fVideo" type="file" accept="video/mp4,video/webm">
+    <p class="hint">До 32 МБ на файл. Длинный фильм — сожми или укажи ссылку ниже.</p>
+    <label for="fLink">…или ссылка на YouTube / Vimeo</label><input id="fLink" type="url" placeholder="https://">
+    <label for="fFprice">Цена просмотра</label><input id="fFprice" placeholder="пусто — цена из тарифа, 0 — бесплатно">
+    <label for="fFbuy">Ссылка на покупку этого фильма</label><input id="fFbuy" type="url" placeholder="https://… (пусто — общая ссылка тарифа)">
+    <label for="fTrailer">Трейлер — ссылка YouTube / Vimeo</label><input id="fTrailer" type="url" placeholder="https://">
+  </div>
+  <div id="prodFields">
+    <label for="fPrice">Цена</label><input id="fPrice" placeholder="например, 300 грн">
+    <label for="fBuy">Ссылка на оплату</label><input id="fBuy" type="url" placeholder="https://… (Gumroad, Monobank, Stripe)">
+  </div>
+  <label for="fImg">Обложка (картинка; для фильма лучше вертикальный постер)</label><input id="fImg" type="file" accept="image/*">
+  <div id="msg"></div>
+  <div class="acts"><button type="button" class="btn" id="dCancel">Отмена</button><button class="btn main" id="dSave">Сохранить</button></div>
+</form></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
+const blob=id=>id?String(id):'';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ── параллакс-полотно: картина спускается от неба к полям за всю прокрутку
+const bg=$('#bg'),IW=1920,IH=2371;let bw=0,bh=0,bx=0,tgt=0,cur=0;
+function sizeBg(){const vw=innerWidth,vh=innerHeight;const s=Math.max(vw/IW,(vh*1.55)/IH);bw=IW*s;bh=IH*s;bx=Math.min(0,Math.max(vw-bw,vw*.42-bw*.62));bg.style.width=bw+'px';bg.style.height=bh+'px';onScroll();cur=tgt;paint()}
+function onScroll(){const max=document.documentElement.scrollHeight-innerHeight;const p=max>0?scrollY/max:0;tgt=-p*(bh-innerHeight);prog=p}
+let prog=0;
+function paint(){bg.style.transform=`translate3d(${bx}px,${cur}px,0)`}
+function loop(){cur+=(tgt-cur)*(reduce?1:.12);paint();drawFx();requestAnimationFrame(loop)}
+addEventListener('resize',sizeBg);addEventListener('scroll',onScroll,{passive:true});
+bg.complete?sizeBg():bg.addEventListener('load',sizeBg);sizeBg();
+
+// ── звёзды наверху и светлячки над полями
+const cv=$('#fx'),cx=cv.getContext('2d');let stars=[],flies=[];
+function sizeFx(){const d=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*d;cv.height=innerHeight*d;cx.setTransform(d,0,0,d,0,0);
+  stars=Array.from({length:Math.round(innerWidth/9)},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight*.7,r:Math.random()*1.3+.3,ph:Math.random()*6.3,sp:.6+Math.random()*1.6}));
+  flies=Array.from({length:Math.round(innerWidth/45)},()=>({x:Math.random()*innerWidth,y:innerHeight*(.35+Math.random()*.65),ph:Math.random()*6.3,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.2}))}
+addEventListener('resize',sizeFx);sizeFx();
+function drawFx(){const t=performance.now()/1000;cx.clearRect(0,0,innerWidth,innerHeight);
+  const sa=Math.max(0,1-prog*2.4),fa=Math.max(0,(prog-.45)*2.2);
+  if(sa>0)for(const s of stars){const a=sa*(.35+.65*(.5+.5*Math.sin(t*s.sp+s.ph)));cx.fillStyle=`rgba(255,248,232,${a.toFixed(3)})`;cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.283);cx.fill()}
+  if(fa>0)for(const f of flies){if(!reduce){f.x+=f.vx+Math.sin(t+f.ph)*.15;f.y+=f.vy+Math.cos(t*.7+f.ph)*.12;if(f.x<0)f.x=innerWidth;if(f.x>innerWidth)f.x=0;if(f.y<innerHeight*.3)f.y=innerHeight;if(f.y>innerHeight)f.y=innerHeight*.3}
+    const a=Math.min(1,fa)*(.3+.7*Math.max(0,Math.sin(t*1.3+f.ph)));const g=cx.createRadialGradient(f.x,f.y,0,f.x,f.y,9);g.addColorStop(0,`rgba(255,214,120,${a.toFixed(3)})`);g.addColorStop(1,'rgba(255,214,120,0)');cx.fillStyle=g;cx.beginPath();cx.arc(f.x,f.y,9,0,6.283);cx.fill()}}
+requestAnimationFrame(loop);
+
+// ── номера разделов
+const rail=[...document.querySelectorAll('.rail a')];
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)rail.forEach(a=>a.classList.toggle('on',a.dataset.s===e.target.id))},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('[data-sec]').forEach(s=>io.observe(s));
+
+// ── звук ночи
+let ac=null,gain=null;
+$('#snd').onclick=()=>{try{
+  if(!ac){ac=new AudioContext();gain=ac.createGain();gain.gain.value=0;gain.connect(ac.destination);
+    [110,164.8,220,277.2].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),l=ac.createOscillator(),lg=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.value=.05/(i+1);l.frequency.value=.07+i*.03;lg.gain.value=.03/(i+1);l.connect(lg).connect(g.gain);o.connect(g).connect(gain);o.start();l.start()});}
+  const on=gain.gain.value<.5;gain.gain.setTargetAtTime(on?1:0,ac.currentTime,.6);ac.resume();$('#snd').style.background=on?'var(--acc)':'';
+}catch(e){}};
+
+// ── прокрутка каруселей
+const slide=(el,d)=>el.scrollBy({left:d*el.clientWidth*.8,behavior:reduce?'auto':'smooth'});
+$('#fPrev').onclick=()=>slide($('#featStrip'),-1);$('#fNext').onclick=()=>slide($('#featStrip'),1);
+$('#pPrev').onclick=()=>slide($('#filmGrid'),-1);$('#pNext').onclick=()=>slide($('#filmGrid'),1);
+addEventListener('keydown',e=>{if(document.activeElement?.closest?.('.posters,.strip')){const el=document.activeElement.closest('.posters,.strip');if(e.key==='ArrowRight')slide(el,1);if(e.key==='ArrowLeft')slide(el,-1)}});
+
+let films=[],prods=[],db=null,assets=null,editor=false,mode='film',editId=null;
+const DEF={film:'49 ₴',month:'199 ₴',year:'999 ₴',filmLink:'',monthLink:'',yearLink:''};let plans={...DEF};
+const isFree=f=>/^(0|бесплатно|free)$/i.test(String(f.price||'').trim());
+const fPrice=f=>isFree(f)?'Бесплатно':(String(f.price||'').trim()||plans.film);
+const num=s=>parseFloat(String(s).replace(/[^\d.,]/g,'').replace(',','.'));
+function renderPlans(){
+  const m=num(plans.month),y=num(plans.year);const save=m>0&&y>0&&y<m*12?Math.round(100-y/(m*12)*100):0;
+  const P=[{k:'ФИЛЬМ',p:plans.film,per:'/фильм',b:'Купить фильм',l:plans.filmLink,it:['Неограниченный доступ к выбранному фильму','Просмотр в высоком качестве','Смотри на любом устройстве']},
+    {k:'ПОДПИСКА',p:plans.month,per:'/месяц',hot:1,b:'Оформить подписку',l:plans.monthLink,it:['Доступ ко всей библиотеке','Новые фильмы без доплаты','Просмотр в высоком качестве','Смотри на любом устройстве','Отмена подписки в любой момент']},
+    {k:'ПОДПИСКА',p:plans.year,per:'/год',b:'Оформить подписку',l:plans.yearLink,it:['Доступ ко всей библиотеке на 12 месяцев','Новые фильмы без доплаты','Просмотр в высоком качестве','Смотри на любом устройстве'],s:save}];
+  $('#planGrid').innerHTML=P.map(c=>{const u=safeUrl(c.l);return `<article class="pr${c.hot?' hot':''}"><span class="k">${c.k}</span><span class="price">${esc(c.p)}<span class="per">${c.per}</span></span>
+    ${u?`<a class="btn ${c.hot?'main':'ghost'}" href="${esc(u)}" target="_blank" rel="noopener">${c.b}</a>`:`<span class="btn ${c.hot?'main':'ghost'}" style="justify-content:center;opacity:.65">${c.b} · скоро</span>`}
+    <ul>${c.it.map(i=>`<li>${i}</li>`).join('')}</ul>${c.s?`<span class="save">Экономия ${c.s}% с годовой подпиской</span>`:''}</article>`}).join('');
+}
+renderPlans();
+// ── карточка фильма
+let cur_f=null;
+function openFilm(f){cur_f=f;const img=blob(f.posterId);$('#fmPst').style.backgroundImage=img?`url('${img}')`:'';
+  $('#fmT').textContent=f.title;$('#fmM').textContent=[f.year,'Фильм',fPrice(f)].filter(Boolean).join(' · ');$('#fmD').textContent=f.desc||'';
+  const buy=safeUrl(f.buyUrl)||safeUrl(plans.filmLink),tr=safeUrl(f.trailer);let a='';
+  if(isFree(f)||editor)a+=`<button class="btn main" data-watch="1">▶ Смотреть${editor&&!isFree(f)?' (владелец)':''}</button>`;
+  if(!isFree(f))a+=buy?`<a class="btn ${editor?'ghost':'main'}" href="${esc(buy)}" target="_blank" rel="noopener">Смотреть · ${esc(fPrice(f))}</a>`:`<span class="btn" style="opacity:.65">Смотреть · ${esc(fPrice(f))} · скоро</span>`;
+  if(!isFree(f))a+=`<a class="btn ghost" href="#plans" data-plans="1">По подписке от ${esc(plans.month)}</a>`;
+  if(tr)a+=`<a class="btn" href="${esc(tr)}" target="_blank" rel="noopener">Трейлер</a>`;
+  $('#fmA').innerHTML=a;$('#fmN').textContent=isFree(f)?'':'После оплаты студия пришлёт доступ к фильму.';
+  $('#fm').classList.add('on');$('#fmX').focus()}
+const closeF=()=>$('#fm').classList.remove('on');
+$('#fmX').onclick=closeF;$('#fm').onclick=e=>{if(e.target.id==='fm')closeF()};
+$('#fmA').onclick=e=>{const t=e.target.closest('[data-watch],[data-plans]');if(!t)return;closeF();if(t.dataset.watch&&cur_f)play(cur_f)};
+addEventListener('keydown',e=>{if(e.key==='Escape')closeF()});
+// ── цены (владелец)
+const pd=$('#pdlg');
+$('#editPlans').onclick=()=>{$('#pFilm').value=plans.film;$('#pMonth').value=plans.month;$('#pYear').value=plans.year;$('#pFilmL').value=plans.filmLink;$('#pMonthL').value=plans.monthLink;$('#pYearL').value=plans.yearLink;$('#pmsg').textContent='';pd.showModal()};
+$('#pCancel').onclick=()=>pd.close();
+$('#pfrm').onsubmit=async e=>{e.preventDefault();
+  const d={film:$('#pFilm').value.trim()||DEF.film,month:$('#pMonth').value.trim()||DEF.month,year:$('#pYear').value.trim()||DEF.year,filmLink:$('#pFilmL').value.trim(),monthLink:$('#pMonthL').value.trim(),yearLink:$('#pYearL').value.trim()};
+  if([d.filmLink,d.monthLink,d.yearLink].some(u=>u&&!safeUrl(u))){$('#pmsg').textContent='Ссылки должны начинаться с https://';return}
+  try{await db.collection('settings').doc('plans').set(d);pd.close()}catch(err){$('#pmsg').textContent='Не получилось сохранить'}};
+
+function renderFilms(){
+  $('#sFilms').textContent=films.length;
+  $('#filmEmpty').classList.toggle('hide',films.length>0);
+  if(!films.length)$('#filmEmpty').textContent=editor?'Зал пока пуст. Нажми «Загрузить фильм» — и первый фильм появится здесь.':'Скоро здесь появятся фильмы.';
+  $('#filmGrid').innerHTML=films.map(f=>{const img=blob(f.posterId);
+    return `<article class="pc"><button class="poster" data-play="${esc(f.id)}" style="${img?`background-image:url('${img}')`:''}" aria-label="Открыть ${esc(f.title)}"><span class="tag${isFree(f)?' free':''}">${esc(fPrice(f))}</span>${!img&&f.videoId?`<video src="${blob(f.videoId)}#t=1" muted preload="metadata"></video>`:''}<span class="play">${f.videoId?'▶':'↗'}</span></button>
+    <h3>${esc(f.title)}</h3><span class="m">${esc(f.year)}${f.desc?' · '+esc(f.desc).slice(0,90):''}</span>
+    ${editor?`<div class="own"><button class="btn" data-ef="${esc(f.id)}">Изменить</button><button class="btn" data-df="${esc(f.id)}">Удалить</button></div>`:''}</article>`}).join('');
+  const fe=films.slice(0,6);
+  $('#featStrip').innerHTML=fe.length?fe.map(f=>`<button class="fcard" data-play="${esc(f.id)}" style="${f.posterId?`background-image:url('${blob(f.posterId)}')`:''}"><div><b>${esc(f.title)}</b><small>Фильм${f.year?' · '+esc(f.year):''} · ${esc(fPrice(f))}</small></div></button>`).join('')
+    :`<a class="fcard" href="#films" style="background:linear-gradient(135deg,#e8541e55,#0e2230cc);text-decoration:none;cursor:pointer"><div><b>Скоро премьера</b><small>Первый фильм уже в пути</small></div></a>`;
+}
+function renderProds(){
+  $('#sProds').textContent=prods.length;
+  $('#prodEmpty').classList.toggle('hide',prods.length>0);
+  if(!prods.length)$('#prodEmpty').textContent=editor?'Лавка пуста. Добавь первый пресет или пак эффектов.':'Скоро здесь появятся эффекты.';
+  $('#prodGrid').innerHTML=prods.map((p,i)=>{const img=blob(p.imageId),buy=safeUrl(p.buyUrl);const hot=prods.length>2&&i===1;
+    return `<article class="pr${hot?' hot':''}"><div class="img" style="${img?`background-image:url('${img}')`:''}"></div>
+    <span class="k">${hot?'ПОПУЛЯРНОЕ':'ЭФФЕКТЫ'}</span><h3 style="font-size:20px">${esc(p.title)}</h3><span class="price">${esc(p.price)||'—'}</span><p>${esc(p.desc)}</p>
+    ${buy?`<a class="btn ${hot?'main':'ghost'}" href="${esc(buy)}" target="_blank" rel="noopener">Купить</a>`:'<span class="btn" style="justify-content:center;opacity:.6">Скоро</span>'}
+    ${editor?`<div class="own"><button class="btn" data-ep="${esc(p.id)}">Изменить</button><button class="btn" data-dp="${esc(p.id)}">Удалить</button></div>`:''}</article>`}).join('');
+}
+
+// ── плеер
+function play(f){
+  if(!f.videoId){const u=safeUrl(f.link);if(u){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.click()}return}
+  const v=$('#player');v.src=blob(f.videoId);$('#pTitle').textContent=f.title;$('#dim').classList.add('on');v.play().catch(()=>{});
+}
+function closeP(){const v=$('#player');v.pause();$('#dim').classList.remove('on')}
+$('#pClose').onclick=closeP;$('#dim').onclick=e=>{if(e.target.id==='dim')closeP()};
+addEventListener('keydown',e=>{if(e.key==='Escape')closeP()});
+
+document.addEventListener('click',async e=>{
+  const t=e.target.closest('[data-play],[data-ef],[data-df],[data-ep],[data-dp]');if(!t)return;
+  if(t.dataset.play){const f=films.find(x=>x.id===t.dataset.play);if(f)openFilm(f)}
+  if(t.dataset.ef)openDlg('film',films.find(x=>x.id===t.dataset.ef));
+  if(t.dataset.ep)openDlg('prod',prods.find(x=>x.id===t.dataset.ep));
+  if(t.dataset.df||t.dataset.dp){
+    if(t.dataset.confirm!=='1'){t.dataset.confirm='1';t.textContent='Точно удалить?';setTimeout(()=>{t.dataset.confirm='';t.textContent='Удалить'},3000);return}
+    try{await db.collection(t.dataset.df?'films':'products').doc(t.dataset.df||t.dataset.dp).delete()}catch(err){t.textContent='Ошибка'}
+  }
+});
+
+// ── форма
+const dlg=$('#dlg');
+function openDlg(m,item){
+  mode=m;editId=item?item.id:null;$('#frm').reset();$('#msg').textContent='';
+  $('#filmFields').classList.toggle('hide',m!=='film');$('#prodFields').classList.toggle('hide',m!=='prod');
+  $('#dTitle').textContent=(item?'Изменить ':'Новый ')+(m==='film'?'фильм':'продукт');
+  if(item){$('#fTitle').value=item.title||'';$('#fDesc').value=item.desc||'';$('#fYear').value=item.year||'';$('#fLink').value=item.link||'';$('#fPrice').value=item.price||'';$('#fBuy').value=item.buyUrl||'';$('#fFprice').value=item.price||'';$('#fFbuy').value=item.buyUrl||'';$('#fTrailer').value=item.trailer||''}
+  dlg.showModal();
+}
+$('#addFilm').onclick=()=>openDlg('film');$('#addProd').onclick=()=>openDlg('prod');
+$('#dCancel').onclick=()=>dlg.close();
+async function up(input){
+  const f=input.files[0];if(!f)return null;
+  if(f.size>32*1024*1024)throw new Error('Файл больше 32 МБ — сожми его или дай ссылку.');
+  if(!assets)throw new Error('Загрузка доступна только владельцу сайта.');
+  return (await assets.upload(f)).id;
+}
+$('#frm').onsubmit=async e=>{
+  e.preventDefault();const save=$('#dSave');save.disabled=true;$('#msg').textContent='Загружаю… не закрывай окно';
+  try{
+    const col=mode==='film'?'films':'products';
+    const old=(mode==='film'?films:prods).find(x=>x.id===editId)||{};
+    const img=await up($('#fImg'));
+    const d={title:$('#fTitle').value.trim(),desc:$('#fDesc').value.trim(),createdAt:old.createdAt||Date.now()};
+    if(mode==='film'){
+      const vid=await up($('#fVideo'));const link=$('#fLink').value.trim();
+      if(link&&!safeUrl(link))throw new Error('Ссылка должна начинаться с https://');
+      const fb=$('#fFbuy').value.trim(),tr=$('#fTrailer').value.trim();
+      if((fb&&!safeUrl(fb))||(tr&&!safeUrl(tr)))throw new Error('Ссылки должны начинаться с https://');
+      Object.assign(d,{year:$('#fYear').value.trim(),link,price:$('#fFprice').value.trim(),buyUrl:fb,trailer:tr,videoId:vid||old.videoId||null,posterId:img||old.posterId||null});
+      if(!d.videoId&&!d.link)throw new Error('Добавь видеофайл или ссылку.');
+    }else{
+      const buy=$('#fBuy').value.trim();if(buy&&!safeUrl(buy))throw new Error('Ссылка на оплату должна начинаться с https://');
+      Object.assign(d,{price:$('#fPrice').value.trim(),buyUrl:buy,imageId:img||old.imageId||null});
+    }
+    const id=editId||(Date.now().toString(36)+Math.random().toString(36).slice(2,7));
+    await db.collection(col).doc(id).set(d);dlg.close();
+  }catch(err){$('#msg').textContent=err.message||'Не получилось сохранить'}
+  save.disabled=false;
+};
+
+renderFilms();renderProds();$('#filmEmpty').textContent='Загружаю зал…';$('#prodEmpty').textContent='Загружаю лавку…';
+
+// ── данные: фильмы, эффекты и цены из data.json
+(async()=>{
+  try{
+    const d=await (await fetch('data.json',{cache:'no-cache'})).json();
+    films=(d.films||[]).map((f,i)=>({id:'f'+i,...f,posterId:f.poster||null,videoId:f.video||null}));
+    prods=(d.products||[]).map((p,i)=>({id:'p'+i,...p,imageId:p.image||null}));
+    plans={...DEF,...(d.plans||{})};
+  }catch(e){}
+  renderPlans();renderFilms();renderProds();onScroll();
+})();
+}
+</script>
+</body>
+</html>
